@@ -9,7 +9,10 @@ const nextConfig: NextConfig = {
     "ws",
   ],
   async rewrites() {
-    const backendUrl = process.env.BACKEND_URL || "http://localhost:8000";
+    const rawBackend = process.env.BACKEND_URL || "http://localhost:8000";
+    const backendUrl = rawBackend.startsWith("http")
+      ? rawBackend
+      : `https://${rawBackend}`;
     return [
       {
         source: "/api/v2/:path*",

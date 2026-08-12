@@ -29,10 +29,7 @@ services:
     startCommand: npm run start
     envVars:
       - key: BACKEND_URL
-        fromService:
-          name: lexiease-backend
-          type: web
-          property: host
+        value: https://lexiease-backend-8nh8.onrender.com
       - key: GROQ_API_KEY
         sync: false
       - key: RIME_API_KEY
