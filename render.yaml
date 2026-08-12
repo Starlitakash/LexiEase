@@ -17,7 +17,7 @@ services:
       - key: QDRANT_API_KEY
         sync: false
       - key: DATABASE_URL
-        sync: false
+        value: sqlite:///./lexiease.db
 
   # 2. Next.js Frontend Service
   - type: web
