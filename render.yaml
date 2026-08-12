@@ -1,24 +1,23 @@
 services:
-  # 1. Python FastAPI Backend Service (Docker container)
+  # 1. Python FastAPI Backend Service (native Python, no Docker)
   - type: web
     name: lexiease-backend
-    env: docker
-    dockerfilePath: backend/Dockerfile
-    dockerContext: backend
+    env: python
     plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
     envVars:
-      - key: PORT
-        value: 8000
       - key: GROQ_API_KEY
-        sync: false # Must be set in Render dashboard
+        sync: false
       - key: RIME_API_KEY
-        sync: false # Must be set in Render dashboard
+        sync: false
       - key: QDRANT_URL
-        sync: false # Must be set in Render dashboard
+        sync: false
       - key: QDRANT_API_KEY
-        sync: false # Must be set in Render dashboard
+        sync: false
       - key: DATABASE_URL
-        sync: false # Must be set in Render dashboard (use your Supabase Postgres URL)
+        sync: false
 
   # 2. Next.js Frontend Service
   - type: web
@@ -26,8 +25,8 @@ services:
     env: node
     plan: free
     rootDir: LexiEase
-    buildCommand: pnpm install --no-frozen-lockfile && pnpm run build
-    startCommand: pnpm run start
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
     envVars:
       - key: BACKEND_URL
         fromService:
@@ -35,6 +34,6 @@ services:
           type: web
           property: host
       - key: GROQ_API_KEY
-        sync: false # Must be set in Render dashboard
+        sync: false
       - key: RIME_API_KEY
-        sync: false # Must be set in Render dashboard
+        sync: false
