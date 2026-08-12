@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+venv/
+lexiease.db
+qdrant_local/
+uploads/
+.git
+.gitignore
+Dockerfile
+.dockerignore

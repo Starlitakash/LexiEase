@@ -13,10 +13,18 @@ class QdrantService:
 
         # Initialize Qdrant client (Cloud or local SQLite fallback)
         if settings.QDRANT_URL:
-            self.client = QdrantClient(
-                url=settings.QDRANT_URL,
-                api_key=settings.QDRANT_API_KEY
-            )
+            try:
+                # Set a reasonable timeout so local startup doesn't hang if cloud is offline
+                self.client = QdrantClient(
+                    url=settings.QDRANT_URL,
+                    api_key=settings.QDRANT_API_KEY,
+                    timeout=5.0
+                )
+                # Dry run check to verify host resolution and connectivity
+                self.client.collection_exists("test_connection")
+            except Exception as e:
+                print(f"Warning: Failed to connect to Qdrant Cloud ({e}). Falling back to local disk-based client.")
+                self.client = QdrantClient(path="./qdrant_local")
         else:
             # Fallback to a local file-based Qdrant client
             self.client = QdrantClient(path="./qdrant_local")
