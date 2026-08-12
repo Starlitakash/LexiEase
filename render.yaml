@@ -1,0 +1,36 @@
+services:
+  # 1. Python FastAPI Backend Service (Docker container)
+  - type: web
+    name: lexiease-backend
+    env: docker
+    dockerfilePath: backend/Dockerfile
+    dockerContext: backend
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: GROQ_API_KEY
+        sync: false # Must be set in Render dashboard
+      - key: RIME_API_KEY
+        sync: false # Must be set in Render dashboard
+      - key: QDRANT_URL
+        sync: false # Must be set in Render dashboard if using Cloud Qdrant
+      - key: QDRANT_API_KEY
+        sync: false # Must be set in Render dashboard if using Cloud Qdrant
+      - key: DATABASE_URL
+        value: sqlite:///./lexiease.db # Default local SQLite
+
+  # 2. Next.js Frontend Service
+  - type: web
+    name: lexiease-frontend
+    env: node
+    plan: free
+    rootDir: LexiEase
+    buildCommand: npm run build
+    startCommand: npm run start
+    envVars:
+      - key: BACKEND_URL
+        fromService:
+          name: lexiease-backend
+          type: web
+          property: host
