@@ -6,6 +6,18 @@ LexiEase.io is an interactive, multi-modal reading web application engineered sp
 
 ---
 
+## 🌐 Live Deployment
+
+The application is deployed on Render and is accessible via the links below:
+
+* **Live Web App (Frontend)**: [https://lexiease-frontend-8nh8.onrender.com](https://lexiease-frontend-8nh8.onrender.com)
+* **API Documentation (Backend)**: [https://lexiease-backend-8nh8.onrender.com/docs](https://lexiease-backend-8nh8.onrender.com/docs)
+
+> [!NOTE]
+> Since the services are hosted on Render's free tier, the first request may take up to a minute to load as the containers spin up from an idle state.
+
+---
+
 ## 🏗️ Architecture
 
 Below is the high-level architecture of LexiEase.io, showing how the Next.js frontend interacts with the FastAPI backend and AI/vector services:
